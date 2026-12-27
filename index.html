@@ -1,37 +1,33 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SOFÍA MEZA</title>
-  <meta name="description" content="SOFÍA MEZA — Modelo freelance · Creadora de contenido" />
+  <title>SOFÍA MEZA — Modelo freelance</title>
+  <meta name="description" content="Portfolio editorial de Sofía Meza. Modelo freelance y creadora de contenido en Buenos Aires, Argentina." />
 
-  <!-- Tipografías editoriales: Cormorant Garamond + Inter -->
+  <!-- Tipografías editoriales vía Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
 
   <style>
-    /* ==========================================================================
-       SISTEMA DE DISEÑO — EDITORIAL DE LUJO MINIMALISTA
-       ========================================================================== */
+    /* =====================================================================
+       VARIABLES DE DISEÑO — ESTÉTICA EDITORIAL MINIMALISTA
+       ===================================================================== */
     :root {
-      --bg: #FAF9F7;              /* Blanco galería suave */
-      --placeholder-bg: #F3F1ED;  /* Marfil discreto solo cuando falta el archivo */
-      --ink: #141414;             /* Tinta carbón */
-      --muted: #75726C;           /* Gris cálido secundario */
-      --placeholder-ink: #A39F97; /* Gris muy claro para el texto de nombre de archivo */
-      --hairline: #E8E5DF;        /* Divisores horizontales ultra finos (1px) */
-
-      --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
-      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-
-      --max-w: 1360px;
-      --gutter: clamp(1.25rem, 4vw, 3.5rem);
-      --header-h: 72px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg: #FAF9F7;           /* Marfil / blanco suave */
+      --surface: #F3F1ED;      /* Fondo apenas contrastado para placas vacías */
+      --text: #141413;         /* Carbón principal */
+      --muted: #6E6A65;        /* Gris cálido secundario */
+      --line: #E6E2DC;         /* Líneas divisorias ultrafinas */
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --max-w: 1280px;
+      --nav-h: 64px;
     }
 
+    /* Reset limpio */
     *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
@@ -39,1124 +35,942 @@
     }
 
     html {
-      font-size: 16px;
-      scroll-behavior: smooth;
       background-color: var(--bg);
-      color: var(--ink);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-weight: 300;
       -webkit-font-smoothing: antialiased;
       -moz-osx-font-smoothing: grayscale;
     }
 
     body {
-      font-family: var(--font-sans);
       background-color: var(--bg);
-      color: var(--ink);
+      color: var(--text);
       line-height: 1.5;
       overflow-x: hidden;
     }
 
     img {
       display: block;
-      max-width: 100%;
-    }
-
-    a, button {
-      color: inherit;
-      font: inherit;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 0;
     }
 
     a {
+      color: inherit;
       text-decoration: none;
     }
 
     button {
+      font: inherit;
+      color: inherit;
       background: none;
       border: none;
       cursor: pointer;
     }
 
-    :focus-visible {
-      outline: 1px solid var(--ink);
-      outline-offset: 4px;
-    }
-
-    section[id] {
-      scroll-margin-top: calc(var(--header-h) + 20px);
-    }
-
+    /* Contenedor centrado */
     .container {
       width: 100%;
       max-width: var(--max-w);
-      margin-inline: auto;
-      padding-inline: var(--gutter);
+      margin: 0 auto;
+      padding: 0 clamp(20px, 4vw, 56px);
     }
 
-    /* Animaciones ultra sutiles respetando prefers-reduced-motion */
-    .reveal {
-      opacity: 0;
-      transition: opacity 0.7s var(--ease);
-    }
-
-    .reveal.is-visible {
-      opacity: 1;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .reveal {
-        opacity: 1 !important;
-        transition: none !important;
-      }
-      * {
-        transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* ==========================================================================
-       HEADER FIJO MINIMALISTA
-       ========================================================================== */
+    /* =====================================================================
+       NAVEGACIÓN FIJA SUPERIOR
+       ===================================================================== */
     .site-header {
       position: sticky;
       top: 0;
-      z-index: 50;
-      background: rgba(250, 249, 247, 0.94);
+      z-index: 40;
+      height: var(--nav-h);
+      background-color: rgba(250, 249, 247, 0.92);
       backdrop-filter: blur(8px);
       -webkit-backdrop-filter: blur(8px);
-      border-bottom: 1px solid var(--hairline);
-      transition: background-color 0.25s ease, border-color 0.25s ease;
+      border-bottom: 1px solid var(--line);
     }
 
-    .header-inner {
+    .nav-inner {
+      height: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 1rem;
-      min-height: var(--header-h);
+      gap: 16px;
     }
 
-    .wordmark {
+    .brand {
       font-family: var(--font-serif);
-      font-size: clamp(1.1rem, 2.8vw, 1.45rem);
-      font-weight: 400;
-      letter-spacing: 0.18em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      color: var(--ink);
-    }
-
-    .header-nav {
-      display: flex;
-      align-items: center;
-      gap: clamp(0.75rem, 2.4vw, 2.25rem);
-    }
-
-    .nav-link {
-      font-size: clamp(0.625rem, 1.4vw, 0.75rem);
+      font-size: clamp(18px, 2.2vw, 22px);
       font-weight: 400;
       letter-spacing: 0.14em;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(14px, 2.8vw, 34px);
+    }
+
+    .nav-links a {
+      font-size: 12px;
+      letter-spacing: 0.12em;
       text-transform: uppercase;
       color: var(--muted);
-      padding-block: 4px;
-      position: relative;
-      white-space: nowrap;
       transition: color 0.25s ease;
+      padding: 6px 0;
+      white-space: nowrap;
     }
 
-    .nav-link::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      height: 1px;
-      background: var(--ink);
-      transform: scaleX(0);
-      transform-origin: left;
-      transition: transform 0.3s var(--ease);
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--text);
     }
 
-    .nav-link:hover,
-    .nav-link:focus-visible {
-      color: var(--ink);
-    }
-
-    .nav-link:hover::after {
-      transform: scaleX(1);
-    }
-
-    /* Enlaces discretos subrayados */
-    .text-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.35rem;
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--ink);
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--ink);
-      transition: opacity 0.25s ease;
-    }
-
-    .text-link:hover {
-      opacity: 0.55;
-    }
-
-    /* ==========================================================================
-       CONTENEDOR DE IMAGEN PURA (EDGE-TO-EDGE, SIN MARCOS, SIN BORDES)
-       ========================================================================== */
-    .photo-slot {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 3 / 4;
-      background: transparent;
-      border-radius: 0;
-      overflow: hidden;
-      cursor: pointer;
-    }
-
-    .photo-slot img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-      border-radius: 0;
-      transition: opacity 0.35s ease;
-    }
-
-    .photo-slot:hover img {
-      opacity: 0.92;
-    }
-
-    /* Estado discreto cuando el archivo aún no fue subido a fotos/ */
-    .photo-slot.is-missing {
-      background: var(--placeholder-bg);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
-      text-align: center;
-    }
-
-    .photo-missing-label {
-      font-family: var(--font-sans);
-      font-size: 0.6875rem;
-      font-weight: 300;
-      letter-spacing: 0.08em;
-      color: var(--placeholder-ink);
-      word-break: break-word;
-    }
-
-    /* ==========================================================================
-       1. PORTADA / HERO
-       ========================================================================== */
+    /* =====================================================================
+       PORTADA (HERO)
+       ===================================================================== */
     .hero {
-      padding-block: clamp(2.25rem, 6vw, 4.5rem) clamp(4.25rem, 9vw, 7.5rem);
-      border-bottom: 1px solid var(--hairline);
+      padding: clamp(32px, 5vw, 64px) 0 clamp(48px, 7vw, 88px);
+      border-bottom: 1px solid var(--line);
     }
 
     .hero-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: clamp(2.25rem, 5vw, 4.5rem);
+      gap: clamp(28px, 5vw, 64px);
       align-items: center;
     }
 
     @media (min-width: 820px) {
       .hero-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: clamp(3rem, 6vw, 6rem);
+        grid-template-columns: minmax(0, 1fr) minmax(0, 460px);
       }
-    }
-
-    .hero-copy {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      gap: 1.25rem;
     }
 
     .hero-title {
       font-family: var(--font-serif);
-      font-size: clamp(3.3rem, 10vw, 7.25rem);
+      font-size: clamp(46px, 8.2vw, 96px);
       font-weight: 300;
+      line-height: 0.94;
       letter-spacing: 0.04em;
-      line-height: 0.92;
       text-transform: uppercase;
-      color: var(--ink);
+      margin-bottom: 18px;
     }
 
-    .hero-role {
-      font-family: var(--font-sans);
-      font-size: clamp(0.8rem, 1.4vw, 0.9rem);
-      font-weight: 300;
-      letter-spacing: 0.16em;
+    .hero-subtitle {
+      font-size: clamp(12px, 1.3vw, 13px);
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--muted);
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.5rem 2.25rem;
-      margin-top: 1.25rem;
     }
 
     .hero-media {
       width: 100%;
-      max-width: 540px;
-      justify-self: end;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background-color: var(--surface);
+      cursor: pointer;
     }
 
-    @media (max-width: 819px) {
-      .hero-media {
-        justify-self: start;
-        max-width: 100%;
-      }
+    .hero-media img {
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* ==========================================================================
-       SECCIONES COMUNES
-       ========================================================================== */
+    .hero-media:hover img {
+      transform: scale(1.018);
+    }
+
+    /* =====================================================================
+       SECCIONES GENERALES
+       ===================================================================== */
     .section {
-      padding-block: clamp(4rem, 8.5vw, 7rem);
-      border-bottom: 1px solid var(--hairline);
+      padding: clamp(48px, 7vw, 92px) 0;
+      border-bottom: 1px solid var(--line);
+      scroll-margin-top: var(--nav-h);
     }
 
     .section-title {
       font-family: var(--font-serif);
-      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      font-size: clamp(30px, 4vw, 44px);
       font-weight: 300;
-      line-height: 1;
-      letter-spacing: 0.01em;
-      color: var(--ink);
-      margin-bottom: clamp(2rem, 4vw, 3.25rem);
+      letter-spacing: 0.04em;
+      line-height: 1.05;
+      margin-bottom: clamp(24px, 4vw, 40px);
     }
 
-    /* ==========================================================================
-       2. DIGITALS
-       ========================================================================== */
-    .digitals-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(1.25rem, 2.5vw, 2rem) clamp(0.9rem, 2vw, 1.5rem);
-    }
-
-    @media (min-width: 960px) {
-      .digitals-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .digital-caption {
-      margin-top: 0.75rem;
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ink);
-    }
-
-    /* ==========================================================================
-       3. PRODUCCIONES
-       ========================================================================== */
-    .filter-bar {
+    /* =====================================================================
+       GRILLA LIMPIA DE FOTOS (CERO MARCOS GRISES)
+       ===================================================================== */
+    .photo-item {
       display: flex;
-      flex-wrap: wrap;
-      gap: 0.85rem 2rem;
-      padding-bottom: 1rem;
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+      flex-direction: column;
+      gap: 10px;
     }
 
-    .filter-btn {
+    .photo-frame {
       position: relative;
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 400;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      overflow: hidden;
+      background-color: var(--surface);
+      cursor: zoom-in;
+    }
+
+    .photo-frame img {
+      transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+    }
+
+    .photo-frame:hover img {
+      transform: scale(1.022);
+    }
+
+    .photo-caption {
+      font-size: 11px;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
-      padding-bottom: 0.45rem;
-      transition: color 0.25s ease;
+    }
+
+    /* Lámina tipográfica minimalista cuando todavía no se subió la foto */
+    .photo-placeholder {
+      width: 100%;
+      height: 100%;
+      background-color: var(--surface);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      text-align: center;
+      cursor: default;
+    }
+
+    .placeholder-name {
+      font-family: var(--font-sans);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      word-break: break-word;
+    }
+
+    /* Digitals: 2 columnas en celular, 4 en escritorio */
+    .digitals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 2.2vw, 28px);
+    }
+
+    @media (min-width: 820px) {
+      .digitals-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+    }
+
+    /* =====================================================================
+       PRODUCCIONES Y FILTROS
+       ===================================================================== */
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px clamp(16px, 2.5vw, 28px);
+      margin-bottom: clamp(28px, 4.5vw, 48px);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .filter-btn {
+      font-size: 12px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding: 6px 0;
+      position: relative;
+      transition: color 0.2s ease;
     }
 
     .filter-btn::after {
-      content: "";
+      content: '';
       position: absolute;
       left: 0;
       right: 0;
       bottom: 0;
       height: 1px;
-      background: var(--ink);
+      background-color: var(--text);
       transform: scaleX(0);
       transform-origin: left;
-      transition: transform 0.3s var(--ease);
+      transition: transform 0.25s ease;
     }
 
-    .filter-btn:hover {
-      color: var(--ink);
-    }
-
+    .filter-btn:hover,
     .filter-btn.is-active {
-      color: var(--ink);
-      font-weight: 500;
+      color: var(--text);
     }
 
     .filter-btn.is-active::after {
       transform: scaleX(1);
     }
 
-    .producciones-wrapper {
-      transition: opacity 0.25s ease;
+    .category-block {
+      margin-bottom: clamp(40px, 6vw, 72px);
     }
 
-    .producciones-wrapper.is-switching {
-      opacity: 0;
-    }
-
-    .categoria-group {
-      margin-bottom: clamp(3.25rem, 6vw, 5rem);
-    }
-
-    .categoria-group:last-child {
+    .category-block:last-child {
       margin-bottom: 0;
     }
 
-    .categoria-header {
-      padding-bottom: 0.85rem;
-      margin-bottom: clamp(1.25rem, 2.5vw, 2rem);
-      border-bottom: 1px solid var(--hairline);
+    .category-block.is-hidden {
+      display: none;
     }
 
-    .categoria-title {
+    .category-heading {
       font-family: var(--font-serif);
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
+      font-size: clamp(22px, 2.8vw, 30px);
       font-weight: 300;
-      font-style: italic;
-      letter-spacing: 0.01em;
-      color: var(--ink);
+      letter-spacing: 0.04em;
+      margin-bottom: 20px;
+      color: var(--text);
     }
 
-    .prod-grid {
+    .production-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: clamp(0.9rem, 2vw, 1.5rem);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: clamp(14px, 2vw, 24px);
     }
 
     @media (min-width: 820px) {
-      .prod-grid {
-        grid-template-columns: repeat(3, 1fr);
+      .production-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
       }
     }
 
-    /* ==========================================================================
-       4. SOBRE MÍ
-       ========================================================================== */
+    /* Aviso discreto si ninguna foto de la categoría fue subida todavía */
+    .category-empty {
+      background-color: var(--surface);
+      padding: clamp(28px, 4vw, 44px) 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.06em;
+    }
+
+    .category-empty code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      color: var(--text);
+    }
+
+    /* =====================================================================
+       SOBRE MÍ (ULTRA BREVE)
+       ===================================================================== */
     .about-text {
+      max-width: 640px;
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 2.8vw, 2.35rem);
+      font-size: clamp(21px, 2.8vw, 28px);
       font-weight: 300;
-      line-height: 1.48;
-      color: var(--ink);
-      max-width: 36ch;
+      line-height: 1.4;
+      color: var(--text);
     }
 
-    /* ==========================================================================
-       5. CONTACTO
-       ========================================================================== */
-    .contact-section {
-      padding-block: clamp(4rem, 8.5vw, 7rem) clamp(3.5rem, 7vw, 5.5rem);
-    }
-
-    .contact-email-wrap {
-      padding-block: clamp(1.5rem, 3vw, 2.5rem);
-      border-top: 1px solid var(--hairline);
-      border-bottom: 1px solid var(--hairline);
-      margin-bottom: clamp(2rem, 4vw, 3rem);
+    /* =====================================================================
+       CONTACTO & FOOTER
+       ===================================================================== */
+    .contact-layout {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
     }
 
     .contact-email {
-      display: inline-block;
       font-family: var(--font-serif);
-      font-size: clamp(1.5rem, 4.2vw, 3rem);
+      font-size: clamp(24px, 4vw, 38px);
       font-weight: 300;
-      color: var(--ink);
       word-break: break-word;
-      margin-bottom: 1.5rem;
-      transition: opacity 0.25s ease;
-    }
-
-    .contact-email:hover {
-      opacity: 0.6;
     }
 
     .contact-actions {
       display: flex;
       flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn-minimal {
+      display: inline-flex;
       align-items: center;
-      gap: 1.25rem 2rem;
-    }
-
-    .btn-copy {
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 400;
-      letter-spacing: 0.14em;
+      justify-content: center;
+      padding: 12px 22px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: var(--ink);
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--ink);
-      transition: opacity 0.25s ease;
+      border: 1px solid var(--text);
+      color: var(--text);
+      background-color: transparent;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
-    .btn-copy:hover {
-      opacity: 0.55;
+    .btn-minimal:hover {
+      background-color: var(--text);
+      color: var(--bg);
     }
 
-    .socials-list {
-      display: flex;
-      flex-direction: column;
-      max-width: 520px;
+    .btn-minimal.is-filled {
+      background-color: var(--text);
+      color: var(--bg);
+    }
+
+    .btn-minimal.is-filled:hover {
+      opacity: 0.85;
     }
 
     .social-row {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-block: 1.15rem;
-      border-bottom: 1px solid var(--hairline);
-      transition: opacity 0.25s ease;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding-top: 8px;
     }
 
-    .social-row:hover {
-      opacity: 0.55;
+    .social-link {
+      font-size: 12px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-bottom: 1px solid transparent;
+      padding-bottom: 4px;
+      transition: color 0.2s ease, border-color 0.2s ease;
     }
 
-    .social-label {
-      font-family: var(--font-serif);
-      font-size: clamp(1.4rem, 2.5vw, 1.85rem);
-      font-weight: 300;
-      color: var(--ink);
+    .social-link:hover {
+      color: var(--text);
+      border-bottom-color: var(--text);
     }
 
-    .social-arrow {
-      font-family: var(--font-serif);
-      font-size: 1.4rem;
-      color: var(--ink);
-    }
-
-    /* ==========================================================================
-       6. FOOTER MINIMALISTA
-       ========================================================================== */
     .site-footer {
-      border-top: 1px solid var(--hairline);
-      padding-block: 1.75rem 2.25rem;
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      font-weight: 300;
-      letter-spacing: 0.1em;
+      padding: 28px 0 40px;
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
-    /* ==========================================================================
-       LIGHTBOX MINIMALISTA EN PANTALLA COMPLETA
-       ========================================================================== */
+    /* =====================================================================
+       VISOR EN PANTALLA COMPLETA (LIGHTBOX)
+       ===================================================================== */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 100;
-      background: #111111;
-      color: #FAF9F7;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      padding: clamp(1rem, 2.5vw, 1.75rem) clamp(1.25rem, 3vw, 2.5rem);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.28s var(--ease);
-    }
-
-    .lightbox.is-open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .lb-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(250, 249, 247, 0.75);
-    }
-
-    .lb-close {
-      font-family: var(--font-sans);
-      font-size: 1.6rem;
-      font-weight: 300;
-      line-height: 1;
-      color: #FAF9F7;
-      padding: 0.25rem 0.5rem;
-      transition: opacity 0.2s ease;
-    }
-
-    .lb-close:hover {
-      opacity: 0.6;
-    }
-
-    .lb-stage {
-      position: relative;
-      flex: 1;
-      min-height: 0;
-      display: flex;
+      background-color: rgba(20, 20, 19, 0.96);
+      display: none;
       align-items: center;
       justify-content: center;
-      padding-block: 1rem;
+      padding: 24px;
       touch-action: pan-y;
     }
 
-    .lb-media {
-      width: 100%;
-      height: 100%;
-      max-width: min(86vw, 900px);
-      max-height: 78vh;
+    .lightbox.is-open {
       display: flex;
-      align-items: center;
-      justify-content: center;
     }
 
-    .lb-media img {
-      max-width: 100%;
-      max-height: 78vh;
+    .lightbox-img {
       width: auto;
       height: auto;
+      max-width: min(92vw, 960px);
+      max-height: 86vh;
       object-fit: contain;
+      user-select: none;
     }
 
-    .lb-missing {
-      width: min(74vw, 420px);
-      aspect-ratio: 3 / 4;
-      max-height: 74vh;
-      background: #1C1C1C;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1.5rem;
+    .lightbox-caption {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(250, 249, 247, 0.78);
+      font-size: 11px;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
       text-align: center;
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      color: #8A8A86;
+      white-space: nowrap;
     }
 
-    .lb-nav {
-      position: absolute;
+    .lightbox-btn {
+      position: fixed;
+      color: #FAF9F7;
+      font-size: 26px;
+      line-height: 1;
+      padding: 14px;
+      opacity: 0.72;
+      transition: opacity 0.2s ease;
+      z-index: 101;
+    }
+
+    .lightbox-btn:hover {
+      opacity: 1;
+    }
+
+    .lightbox-close {
+      top: 12px;
+      right: 16px;
+      font-size: 28px;
+    }
+
+    .lightbox-prev {
+      left: 10px;
       top: 50%;
       transform: translateY(-50%);
-      width: 48px;
-      height: 48px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-family: var(--font-serif);
-      font-size: 2.2rem;
-      font-weight: 300;
-      color: rgba(250, 249, 247, 0.72);
-      transition: color 0.2s ease;
     }
 
-    .lb-nav:hover {
-      color: #FAF9F7;
-    }
-
-    .lb-prev { left: 0; }
-    .lb-next { right: 0; }
-
-    .lb-bottom {
-      text-align: center;
-      min-height: 1.25rem;
-      font-family: var(--font-sans);
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: rgba(250, 249, 247, 0.65);
+    .lightbox-next {
+      right: 10px;
+      top: 50%;
+      transform: translateY(-50%);
     }
   </style>
 </head>
 <body>
 
-  <!-- ========================================================================
-       1. HEADER FIJO MINIMALISTA
-       ======================================================================== -->
-  <header class="site-header" id="siteHeader">
-    <div class="container header-inner">
-      <a href="#top" class="wordmark" id="headerWordmark">SOFÍA MEZA</a>
-      <nav class="header-nav" aria-label="Navegación principal">
-        <a href="#digitals" class="nav-link">Digitals</a>
-        <a href="#producciones" class="nav-link">Producciones</a>
-        <a href="#sobre-mi" class="nav-link">Sobre mí</a>
-        <a href="#contacto" class="nav-link">Contacto</a>
+  <!-- Navegación fija superior -->
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="#inicio" class="brand" id="nav-brand">SOFÍA MEZA</a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="#digitals">Digitals</a>
+        <a href="#producciones">Producciones</a>
+        <a href="#contacto">Contacto</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <!-- ======================================================================
-         2. PORTADA / HERO
-         ====================================================================== -->
+  <main id="inicio">
+    <!-- 1. Portada (Hero minimalista) -->
     <section class="hero">
       <div class="container hero-grid">
-        <div class="hero-copy">
-          <h1 class="hero-title" id="heroTitle">SOFÍA MEZA</h1>
-          <p class="hero-role" id="heroRole">Modelo freelance · Creadora de contenido</p>
-          <div class="hero-actions">
-            <a href="#digitals" class="text-link">Ver Digitals ↓</a>
-            <a href="#contacto" class="text-link">Contacto</a>
-          </div>
+        <div>
+          <h1 class="hero-title" id="hero-title">SOFÍA MEZA</h1>
+          <p class="hero-subtitle" id="hero-subtitle">Modelo freelance · Creadora de contenido</p>
         </div>
-
-        <div class="hero-media" id="heroMedia"></div>
+        <div class="hero-media" id="hero-media" role="button" tabindex="0" aria-label="Ver foto de portada en pantalla completa">
+          <!-- Se carga desde PORTFOLIO.portada -->
+        </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         3. DIGITALS
-         ====================================================================== -->
-    <section class="section" id="digitals">
-      <div class="container reveal">
+    <!-- 2. Digitals (primero, inmediatamente después de la portada) -->
+    <section id="digitals" class="section">
+      <div class="container">
         <h2 class="section-title">Digitals</h2>
-        <div class="digitals-grid" id="digitalsGrid"></div>
+        <div class="digitals-grid" id="digitals-grid">
+          <!-- Se carga desde PORTFOLIO.digitals -->
+        </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         4. PRODUCCIONES
-         ====================================================================== -->
-    <section class="section" id="producciones">
-      <div class="container reveal">
+    <!-- 3. Producciones -->
+    <section id="producciones" class="section">
+      <div class="container">
         <h2 class="section-title">Producciones</h2>
-        <div class="filter-bar" role="tablist" aria-label="Filtrar producciones" id="filterBar"></div>
-        <div class="producciones-wrapper" id="produccionesWrapper"></div>
+        <div class="filters" id="filters" role="tablist" aria-label="Filtrar producciones">
+          <!-- Botones generados automáticamente -->
+        </div>
+        <div id="productions-container">
+          <!-- Secciones generadas desde PORTFOLIO.producciones -->
+        </div>
       </div>
     </section>
 
-    <!-- ======================================================================
-         5. SOBRE MÍ
-         ====================================================================== -->
-    <section class="section" id="sobre-mi">
-      <div class="container reveal">
-        <h2 class="section-title">Sobre mí</h2>
-        <p class="about-text" id="aboutText"></p>
+    <!-- 4. Sobre mí (ultra breve) -->
+    <section id="sobre-mi" class="section">
+      <div class="container">
+        <p class="about-text" id="about-text"></p>
       </div>
     </section>
 
-    <!-- ======================================================================
-         6. CONTACTO
-         ====================================================================== -->
-    <section class="contact-section" id="contacto">
-      <div class="container reveal">
+    <!-- 5. Contacto -->
+    <section id="contacto" class="section">
+      <div class="container">
         <h2 class="section-title">Contacto</h2>
-
-        <div class="contact-email-wrap">
-          <a href="#" class="contact-email" id="contactEmailLink"></a>
+        <div class="contact-layout">
+          <div class="contact-email" id="contact-email"></div>
           <div class="contact-actions">
-            <button type="button" class="btn-copy" id="copyEmailBtn">Copiar correo</button>
-            <a href="#" class="text-link" id="sendEmailLink">Enviar correo ↗</a>
+            <button type="button" class="btn-minimal is-filled" id="btn-copy-gmail">Copiar Gmail</button>
+            <a class="btn-minimal" id="btn-mailto" href="mailto:">Escribir correo</a>
+          </div>
+          <div class="social-row">
+            <a class="social-link" id="link-instagram" href="#" target="_blank" rel="noopener noreferrer">Instagram</a>
+            <a class="social-link" id="link-tiktok" href="#" target="_blank" rel="noopener noreferrer">TikTok</a>
           </div>
         </div>
-
-        <div class="socials-list" id="socialsList"></div>
       </div>
     </section>
   </main>
 
-  <!-- ========================================================================
-       7. FOOTER MINIMALISTA
-       ======================================================================== -->
   <footer class="site-footer">
-    <div class="container" id="footerCopy">© 2026 Sofía Meza</div>
+    <div class="container" id="footer-copy">© SOFÍA MEZA</div>
   </footer>
 
-  <!-- ========================================================================
-       LIGHTBOX FULLSCREEN
-       ======================================================================== -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Vista ampliada">
-    <div class="lb-top">
-      <span id="lbCounter">1 / 1</span>
-      <button type="button" class="lb-close" id="lbClose" aria-label="Cerrar">×</button>
-    </div>
-
-    <div class="lb-stage" id="lbStage">
-      <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Anterior">‹</button>
-      <div class="lb-media" id="lbMedia"></div>
-      <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Siguiente">›</button>
-    </div>
-
-    <div class="lb-bottom" id="lbCaption"></div>
+  <!-- Visor en pantalla completa (Lightbox) -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Visor de imágenes">
+    <button type="button" class="lightbox-btn lightbox-close" id="lb-close" aria-label="Cerrar">&times;</button>
+    <button type="button" class="lightbox-btn lightbox-prev" id="lb-prev" aria-label="Anterior">&#8249;</button>
+    <img class="lightbox-img" id="lb-img" src="" alt="" />
+    <button type="button" class="lightbox-btn lightbox-next" id="lb-next" aria-label="Siguiente">&#8250;</button>
+    <div class="lightbox-caption" id="lb-caption"></div>
   </div>
 
-  <!-- ========================================================================
-       CONFIGURACIÓN FÁCIL DE EDITAR + LÓGICA DEL SITIO
-       ======================================================================== -->
   <script>
-    /**
-     * EDITÁ TODOS TUS DATOS, REDES Y FOTOS DESDE ESTE BLOQUE.
-     * No hace falta tocar nada más abajo.
-     */
+    /* =====================================================================
+       CONFIGURACIÓN PRINCIPAL — EDITÁ TODO DESDE ACÁ
+       Para cambiar textos, redes o agregar fotos, solo editá lo que está
+       entre comillas ("..."). Respetá las comas al final de cada línea.
+       ===================================================================== */
     const PORTFOLIO = {
-      nombre: "Sofía Meza",
-      rol: "Modelo freelance · Creadora de contenido",
-      ubicacion: "Buenos Aires",
-      sobreMi: "Con base en Buenos Aires y disponibilidad para producciones presenciales y colaboraciones remotas.",
-      gmail: "sofiamezacontacto@gmail.com",
-      instagramUrl: "https://www.instagram.com/sofimeza__",
-      tiktokUrl: "https://www.tiktok.com/sofooooooooooooooooo",
+      nombre: "SOFÍA MEZA",
+      subtitulo: "Modelo freelance · Creadora de contenido",
+      sobreMi: "Buenos Aires, Argentina. Disponible para campañas editoriales, lookbooks y producción de contenido.",
+      gmail: "sofiaileenmeza@gmail.com",
+      instagramUrl: "https://instagram.com/tu_usuario",
+      tiktokUrl: "https://tiktok.com/@tu_usuario",
+
+      // Foto grande de la portada (va dentro de la carpeta fotos/)
       portada: "fotos/portada.jpg",
+
+      // 4 Digitals (solo se muestra el título debajo de cada foto)
       digitals: [
         { titulo: "Frente", src: "fotos/digital-frente.jpg" },
         { titulo: "Plano medio", src: "fotos/digital-plano-medio.jpg" },
         { titulo: "Cuerpo entero", src: "fotos/digital-cuerpo-entero.jpg" },
         { titulo: "3/4", src: "fotos/digital-tres-cuartos.jpg" }
       ],
-      // Para agregar fotos solo hay que copiar una línea con el nombre del archivo dentro de fotos: [ ... ] respetando comillas y comas.
+
+      // Producciones: 6 espacios listos por categoría.
+      // Si subís menos de 6 (ej. solo 3 o 4), los espacios vacíos se ocultan solos.
+      // Si querés agregar una 7ª foto, agregá una línea nueva: "fotos/gintonic-07.jpg",
       producciones: [
         {
-          categoria: "Gintonic",
+          id: "gintonic",
+          nombre: "Gintonic",
           fotos: [
             "fotos/gintonic-01.jpg",
             "fotos/gintonic-02.jpg",
-            "fotos/gintonic-03.jpg"
+            "fotos/gintonic-03.jpg",
+            "fotos/gintonic-04.jpg",
+            "fotos/gintonic-05.jpg",
+            "fotos/gintonic-06.jpg"
           ]
         },
         {
-          categoria: "Underproject",
+          id: "underproject",
+          nombre: "Underproject",
           fotos: [
             "fotos/underproject-01.jpg",
             "fotos/underproject-02.jpg",
-            "fotos/underproject-03.jpg"
+            "fotos/underproject-03.jpg",
+            "fotos/underproject-04.jpg",
+            "fotos/underproject-05.jpg",
+            "fotos/underproject-06.jpg"
           ]
         },
         {
-          categoria: "Kimeika",
+          id: "kimeika",
+          nombre: "Kimeika",
           fotos: [
             "fotos/kimeika-01.jpg",
             "fotos/kimeika-02.jpg",
-            "fotos/kimeika-03.jpg"
+            "fotos/kimeika-03.jpg",
+            "fotos/kimeika-04.jpg",
+            "fotos/kimeika-05.jpg",
+            "fotos/kimeika-06.jpg"
           ]
         },
         {
-          categoria: "Básicas",
+          id: "basicas",
+          nombre: "Básicas",
           fotos: [
             "fotos/basicas-01.jpg",
             "fotos/basicas-02.jpg",
-            "fotos/basicas-03.jpg"
+            "fotos/basicas-03.jpg",
+            "fotos/basicas-04.jpg",
+            "fotos/basicas-05.jpg",
+            "fotos/basicas-06.jpg"
           ]
         }
       ]
     };
 
-    /* ========================================================================
-       LÓGICA INTERNA (NO HACE FALTA MODIFICAR)
-       ======================================================================== */
-    let activeFilter = "Todo";
-    let lbItems = [];
-    let lbIndex = 0;
+    /* =====================================================================
+       LÓGICA DEL SITIO (NO HACE FALTA TOCAR NADA ACÁ ABAJO)
+       ===================================================================== */
+    const loadedPhotos = []; // Almacena únicamente las fotos que cargaron bien para el lightbox
+    let currentIndex = 0;
 
-    function createPhotoSlot(src, alt, onClick) {
-      const slot = document.createElement("div");
-      slot.className = "photo-slot";
-      slot.setAttribute("role", "button");
-      slot.setAttribute("tabindex", "0");
-      slot.setAttribute("aria-label", `Ampliar ${alt}`);
+    function fileNameOnly(path) {
+      const parts = path.split("/");
+      return parts[parts.length - 1];
+    }
 
+    function createPlaceholder(filename) {
+      const box = document.createElement("div");
+      box.className = "photo-placeholder";
+      const label = document.createElement("span");
+      label.className = "placeholder-name";
+      label.textContent = filename;
+      box.appendChild(label);
+      return box;
+    }
+
+    // Textos principales
+    document.getElementById("nav-brand").textContent = PORTFOLIO.nombre;
+    document.getElementById("hero-title").textContent = PORTFOLIO.nombre;
+    document.getElementById("hero-subtitle").textContent = PORTFOLIO.subtitulo;
+    document.getElementById("about-text").textContent = PORTFOLIO.sobreMi;
+    document.getElementById("contact-email").textContent = PORTFOLIO.gmail;
+    document.getElementById("btn-mailto").href = "mailto:" + PORTFOLIO.gmail;
+    document.getElementById("link-instagram").href = PORTFOLIO.instagramUrl;
+    document.getElementById("link-tiktok").href = PORTFOLIO.tiktokUrl;
+    document.getElementById("footer-copy").textContent = "© " + PORTFOLIO.nombre;
+
+    // Registro de fotos en el lightbox
+    function registerLightboxItem(element, src, caption) {
+      element.addEventListener("click", () => {
+        const idx = loadedPhotos.findIndex((p) => p.src === src && p.caption === caption);
+        if (idx !== -1) openLightbox(idx);
+      });
+    }
+
+    // 1. Portada (eager loading)
+    (function renderHero() {
+      const heroMedia = document.getElementById("hero-media");
       const img = document.createElement("img");
-      img.src = src;
-      img.alt = alt;
-      img.loading = "lazy";
+      img.src = PORTFOLIO.portada;
+      img.alt = PORTFOLIO.nombre;
+      img.loading = "eager";
       img.decoding = "async";
 
-      img.onerror = () => {
-        img.remove();
-        slot.classList.add("is-missing");
-        const label = document.createElement("span");
-        label.className = "photo-missing-label";
-        label.textContent = src;
-        slot.appendChild(label);
-      };
-
-      slot.appendChild(img);
-
-      slot.addEventListener("click", onClick);
-      slot.addEventListener("keydown", (e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          onClick();
-        }
+      img.addEventListener("load", () => {
+        loadedPhotos.unshift({ src: PORTFOLIO.portada, caption: PORTFOLIO.nombre });
+        registerLightboxItem(heroMedia, PORTFOLIO.portada, PORTFOLIO.nombre);
       });
 
-      return slot;
-    }
+      img.addEventListener("error", () => {
+        heroMedia.innerHTML = "";
+        heroMedia.style.cursor = "default";
+        heroMedia.appendChild(createPlaceholder(fileNameOnly(PORTFOLIO.portada)));
+      });
 
-    function init() {
-      const upperName = PORTFOLIO.nombre.toUpperCase();
-      document.title = upperName;
-      document.getElementById("headerWordmark").textContent = upperName;
-      document.getElementById("heroTitle").textContent = upperName;
-      document.getElementById("heroRole").textContent = PORTFOLIO.rol;
-      document.getElementById("aboutText").textContent = PORTFOLIO.sobreMi;
-      document.getElementById("footerCopy").textContent = `© 2026 ${PORTFOLIO.nombre}`;
+      heroMedia.appendChild(img);
+    })();
 
-      // Portada
-      const heroMedia = document.getElementById("heroMedia");
-      const heroList = [{ src: PORTFOLIO.portada, caption: PORTFOLIO.nombre }];
-      heroMedia.appendChild(
-        createPhotoSlot(PORTFOLIO.portada, PORTFOLIO.nombre, () => openLightbox(heroList, 0))
-      );
+    // 2. Digitals
+    (function renderDigitals() {
+      const grid = document.getElementById("digitals-grid");
+      PORTFOLIO.digitals.forEach((item) => {
+        const article = document.createElement("article");
+        article.className = "photo-item";
 
-      // Digitals
-      renderDigitals();
+        const frame = document.createElement("div");
+        frame.className = "photo-frame";
 
-      // Producciones
-      renderFilters();
-      renderProducciones("Todo");
+        const img = document.createElement("img");
+        img.src = item.src;
+        img.alt = item.titulo + " — " + PORTFOLIO.nombre;
+        img.loading = "eager";
 
-      // Contacto
-      renderContact();
+        img.addEventListener("load", () => {
+          loadedPhotos.push({ src: item.src, caption: "Digitals · " + item.titulo });
+          registerLightboxItem(frame, item.src, "Digitals · " + item.titulo);
+        });
 
-      // Aparición suave al hacer scroll
-      initReveal();
-    }
+        img.addEventListener("error", () => {
+          frame.innerHTML = "";
+          frame.style.cursor = "default";
+          frame.appendChild(createPlaceholder(fileNameOnly(item.src)));
+        });
 
-    function renderDigitals() {
-      const grid = document.getElementById("digitalsGrid");
-      grid.innerHTML = "";
-
-      const list = PORTFOLIO.digitals.map((d) => ({
-        src: d.src,
-        caption: d.titulo
-      }));
-
-      PORTFOLIO.digitals.forEach((item, idx) => {
-        const figure = document.createElement("figure");
-        figure.appendChild(
-          createPhotoSlot(item.src, item.titulo, () => openLightbox(list, idx))
-        );
-
-        const caption = document.createElement("figcaption");
-        caption.className = "digital-caption";
+        const caption = document.createElement("p");
+        caption.className = "photo-caption";
         caption.textContent = item.titulo;
-        figure.appendChild(caption);
 
-        grid.appendChild(figure);
+        frame.appendChild(img);
+        article.appendChild(frame);
+        article.appendChild(caption);
+        grid.appendChild(article);
       });
-    }
+    })();
 
-    function renderFilters() {
-      const bar = document.getElementById("filterBar");
-      bar.innerHTML = "";
+    // 3. Producciones + Filtros
+    (function renderProductions() {
+      const filtersEl = document.getElementById("filters");
+      const container = document.getElementById("productions-container");
 
-      const tabs = ["Todo", ...PORTFOLIO.producciones.map((g) => g.categoria)];
-      tabs.forEach((label) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.role = "tab";
-        btn.className = `filter-btn${label === activeFilter ? " is-active" : ""}`;
-        btn.setAttribute("aria-selected", String(label === activeFilter));
-        btn.textContent = label;
-
-        btn.addEventListener("click", () => {
-          if (label === activeFilter) return;
-          activeFilter = label;
-
-          bar.querySelectorAll(".filter-btn").forEach((b) => {
-            const active = b.textContent === label;
-            b.classList.toggle("is-active", active);
-            b.setAttribute("aria-selected", String(active));
-          });
-
-          const wrapper = document.getElementById("produccionesWrapper");
-          wrapper.classList.add("is-switching");
-          setTimeout(() => {
-            renderProducciones(label);
-            wrapper.classList.remove("is-switching");
-          }, 180);
-        });
-
-        bar.appendChild(btn);
-      });
-    }
-
-    function renderProducciones(filter) {
-      const wrapper = document.getElementById("produccionesWrapper");
-      wrapper.innerHTML = "";
-
-      const groups = filter === "Todo"
-        ? PORTFOLIO.producciones
-        : PORTFOLIO.producciones.filter((g) => g.categoria === filter);
-
-      // Arma la lista completa visible para navegar con el lightbox
-      const visibleList = [];
-      groups.forEach((group) => {
-        group.fotos.forEach((src) => {
-          visibleList.push({ src, caption: group.categoria });
-        });
-      });
-
-      let runningIndex = 0;
-
-      groups.forEach((group) => {
-        const section = document.createElement("div");
-        section.className = "categoria-group";
-
-        const header = document.createElement("div");
-        header.className = "categoria-header";
-        const heading = document.createElement("h3");
-        heading.className = "categoria-title";
-        heading.textContent = group.categoria;
-        header.appendChild(heading);
-        section.appendChild(header);
-
-        const grid = document.createElement("div");
-        grid.className = "prod-grid";
-
-        group.fotos.forEach((src) => {
-          const currentIdx = runningIndex;
-          runningIndex += 1;
-          grid.appendChild(
-            createPhotoSlot(src, group.categoria, () => openLightbox(visibleList, currentIdx))
-          );
-        });
-
-        section.appendChild(grid);
-        wrapper.appendChild(section);
-      });
-    }
-
-    function renderContact() {
-      const mailto = `mailto:${PORTFOLIO.gmail}`;
-      const emailLink = document.getElementById("contactEmailLink");
-      emailLink.textContent = PORTFOLIO.gmail;
-      emailLink.href = mailto;
-
-      const sendLink = document.getElementById("sendEmailLink");
-      sendLink.href = mailto;
-
-      const copyBtn = document.getElementById("copyEmailBtn");
-      copyBtn.addEventListener("click", async () => {
-        let copied = false;
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(PORTFOLIO.gmail);
-            copied = true;
-          }
-        } catch (_) {
-          copied = false;
-        }
-        if (!copied) {
-          try {
-            const temp = document.createElement("textarea");
-            temp.value = PORTFOLIO.gmail;
-            temp.style.position = "fixed";
-            temp.style.opacity = "0";
-            document.body.appendChild(temp);
-            temp.select();
-            document.execCommand("copy");
-            temp.remove();
-            copied = true;
-          } catch (_) {
-            copied = false;
-          }
-        }
-        if (copied) {
-          copyBtn.textContent = "Copiado";
-          setTimeout(() => {
-            copyBtn.textContent = "Copiar correo";
-          }, 2000);
-        }
-      });
-
-      const socialsList = document.getElementById("socialsList");
-      const socials = [
-        { label: "Instagram", url: PORTFOLIO.instagramUrl },
-        { label: "TikTok", url: PORTFOLIO.tiktokUrl }
+      const filterOptions = [
+        { id: "todo", label: "Todo" },
+        ...PORTFOLIO.producciones.map((c) => ({ id: c.id, label: c.nombre }))
       ];
 
-      socialsList.innerHTML = socials
-        .map(
-          (s) => `
-          <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="social-row">
-            <span class="social-label">${s.label}</span>
-            <span class="social-arrow" aria-hidden="true">↗</span>
-          </a>`
-        )
-        .join("");
+      filterOptions.forEach((opt, index) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (index === 0 ? " is-active" : "");
+        btn.textContent = opt.label;
+        btn.dataset.filter = opt.id;
+        btn.setAttribute("role", "tab");
+        btn.setAttribute("aria-selected", index === 0 ? "true" : "false");
+
+        btn.addEventListener("click", () => {
+          filtersEl.querySelectorAll(".filter-btn").forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", active ? "true" : "false");
+          });
+
+          container.querySelectorAll(".category-block").forEach((block) => {
+            const show = opt.id === "todo" || block.dataset.category === opt.id;
+            block.classList.toggle("is-hidden", !show);
+          });
+        });
+
+        filtersEl.appendChild(btn);
+      });
+
+      PORTFOLIO.producciones.forEach((cat) => {
+        const block = document.createElement("section");
+        block.className = "category-block";
+        block.dataset.category = cat.id;
+
+        const heading = document.createElement("h3");
+        heading.className = "category-heading";
+        heading.textContent = cat.nombre;
+
+        const grid = document.createElement("div");
+        grid.className = "production-grid";
+
+        let loadedCount = 0;
+        let settledCount = 0;
+        const total = cat.fotos.length;
+
+        const checkEmpty = () => {
+          if (settledCount === total && loadedCount === 0) {
+            grid.remove();
+            const empty = document.createElement("div");
+            empty.className = "category-empty";
+            empty.innerHTML =
+              "Sin fotos cargadas todavía. Subí los archivos en <code>fotos/</code> empezando por <code>" +
+              fileNameOnly(cat.fotos[0]) +
+              "</code>.";
+            block.appendChild(empty);
+          }
+        };
+
+        cat.fotos.forEach((src, i) => {
+          const article = document.createElement("article");
+          article.className = "photo-item";
+
+          const frame = document.createElement("div");
+          frame.className = "photo-frame";
+
+          const img = document.createElement("img");
+          img.src = src;
+          img.alt = cat.nombre + " " + (i + 1) + " — " + PORTFOLIO.nombre;
+          img.loading = "lazy";
+
+          img.addEventListener("load", () => {
+            loadedCount++;
+            settledCount++;
+            const captionText = cat.nombre + " · " + String(i + 1).padStart(2, "0");
+            loadedPhotos.push({ src, caption: captionText });
+            registerLightboxItem(frame, src, captionText);
+          });
+
+          img.addEventListener("error", () => {
+            settledCount++;
+            article.remove(); // Oculta silenciosamente cualquier slot faltante
+            checkEmpty();
+          });
+
+          frame.appendChild(img);
+          article.appendChild(frame);
+          grid.appendChild(article);
+        });
+
+        block.appendChild(heading);
+        block.appendChild(grid);
+        container.appendChild(block);
+      });
+    })();
+
+    // Botón Copiar Gmail (compatible con cualquier navegador e iFrame)
+    const copyBtn = document.getElementById("btn-copy-gmail");
+    copyBtn.addEventListener("click", () => {
+      const textarea = document.createElement("textarea");
+      textarea.value = PORTFOLIO.gmail;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "fixed";
+      textarea.style.opacity = "0";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+      } catch (e) {
+        if (navigator.clipboard) navigator.clipboard.writeText(PORTFOLIO.gmail);
+      }
+      document.body.removeChild(textarea);
+
+      const original = copyBtn.textContent;
+      copyBtn.textContent = "Copiado";
+      setTimeout(() => {
+        copyBtn.textContent = original;
+      }, 2000);
+    });
+
+    // Visor Lightbox
+    const lightbox = document.getElementById("lightbox");
+    const lbImg = document.getElementById("lb-img");
+    const lbCaption = document.getElementById("lb-caption");
+    const lbClose = document.getElementById("lb-close");
+    const lbPrev = document.getElementById("lb-prev");
+    const lbNext = document.getElementById("lb-next");
+
+    function updateLightbox() {
+      const item = loadedPhotos[currentIndex];
+      if (!item) return;
+      lbImg.src = item.src;
+      lbImg.alt = item.caption;
+      lbCaption.textContent = item.caption;
+      const multiple = loadedPhotos.length > 1;
+      lbPrev.style.display = multiple ? "block" : "none";
+      lbNext.style.display = multiple ? "block" : "none";
     }
 
-    /* ========================================================================
-       LIGHTBOX (TECLADO + FLECHAS + SWIPE TÁCTIL)
-       ======================================================================== */
-    const lightbox = document.getElementById("lightbox");
-    const lbMedia = document.getElementById("lbMedia");
-    const lbCounter = document.getElementById("lbCounter");
-    const lbCaption = document.getElementById("lbCaption");
-    const lbPrev = document.getElementById("lbPrev");
-    const lbNext = document.getElementById("lbNext");
-
-    function openLightbox(items, index) {
-      lbItems = items;
-      lbIndex = index;
+    function openLightbox(index) {
+      if (!loadedPhotos.length) return;
+      currentIndex = index;
       updateLightbox();
       lightbox.classList.add("is-open");
-      lightbox.setAttribute("aria-hidden", "false");
       document.body.style.overflow = "hidden";
-      document.getElementById("lbClose").focus();
     }
 
     function closeLightbox() {
       lightbox.classList.remove("is-open");
-      lightbox.setAttribute("aria-hidden", "true");
       document.body.style.overflow = "";
     }
 
     function stepLightbox(delta) {
-      if (lbItems.length <= 1) return;
-      lbIndex = (lbIndex + delta + lbItems.length) % lbItems.length;
+      if (loadedPhotos.length <= 1) return;
+      currentIndex = (currentIndex + delta + loadedPhotos.length) % loadedPhotos.length;
       updateLightbox();
     }
 
-    function updateLightbox() {
-      const item = lbItems[lbIndex];
-      const total = lbItems.length;
-
-      lbCounter.textContent = `${lbIndex + 1} / ${total}`;
-      lbCaption.textContent = item.caption || "";
-      lbPrev.style.display = total > 1 ? "inline-flex" : "none";
-      lbNext.style.display = total > 1 ? "inline-flex" : "none";
-
-      lbMedia.innerHTML = "";
-      const img = document.createElement("img");
-      img.alt = item.caption || PORTFOLIO.nombre;
-      img.src = item.src;
-      img.onerror = () => {
-        lbMedia.innerHTML = `<div class="lb-missing">${item.src}</div>`;
-      };
-      lbMedia.appendChild(img);
-    }
-
-    document.getElementById("lbClose").addEventListener("click", closeLightbox);
-    lbPrev.addEventListener("click", () => stepLightbox(-1));
-    lbNext.addEventListener("click", () => stepLightbox(1));
+    lbClose.addEventListener("click", closeLightbox);
+    lbPrev.addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(-1); });
+    lbNext.addEventListener("click", (e) => { e.stopPropagation(); stepLightbox(1); });
 
     lightbox.addEventListener("click", (e) => {
-      if (e.target === lightbox || e.target === document.getElementById("lbStage")) {
-        closeLightbox();
-      }
+      if (e.target === lightbox) closeLightbox();
     });
 
     document.addEventListener("keydown", (e) => {
@@ -1166,39 +980,18 @@
       if (e.key === "ArrowRight") stepLightbox(1);
     });
 
+    // Swipe táctil en celular
     let touchStartX = 0;
-    const lbStage = document.getElementById("lbStage");
-    lbStage.addEventListener("touchstart", (e) => {
+    lightbox.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].screenX;
     }, { passive: true });
-    lbStage.addEventListener("touchend", (e) => {
+
+    lightbox.addEventListener("touchend", (e) => {
       const diff = e.changedTouches[0].screenX - touchStartX;
-      if (Math.abs(diff) > 48) {
+      if (Math.abs(diff) > 50) {
         stepLightbox(diff > 0 ? -1 : 1);
       }
     }, { passive: true });
-
-    function initReveal() {
-      const els = document.querySelectorAll(".reveal");
-      if (!("IntersectionObserver" in window)) {
-        els.forEach((el) => el.classList.add("is-visible"));
-        return;
-      }
-      const obs = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.classList.add("is-visible");
-              obs.unobserve(entry.target);
-            }
-          });
-        },
-        { threshold: 0.08 }
-      );
-      els.forEach((el) => obs.observe(el));
-    }
-
-    init();
   </script>
 </body>
 </html>
