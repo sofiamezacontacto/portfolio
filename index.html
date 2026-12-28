@@ -724,6 +724,10 @@
       border: 0;
       display: block;
       object-fit: cover;
+      background-color: var(--surface);
+    }
+
+    .video-frame video.is-playing {
       background-color: #0e0e0d;
     }
 
@@ -1283,11 +1287,11 @@
 
         <div class="contact-grid">
           <div>
-            <a id="contact-email-link" class="contact-email-link" href="mailto:sofiaileenmeza@gmail.com">sofiaileenmeza@gmail.com</a>
+            <a id="contact-email-link" class="contact-email-link" href="mailto:sofiamezacontacto@gmail.com">sofiamezacontacto@gmail.com</a>
 
             <div class="contact-actions">
               <button type="button" id="copy-email-btn" class="btn-editorial">Copiar Gmail</button>
-              <a id="mailto-btn" href="mailto:sofiaileenmeza@gmail.com" class="btn-editorial is-ghost">Escribir correo</a>
+              <a id="mailto-btn" href="mailto:sofiamezacontacto@gmail.com" class="btn-editorial is-ghost">Escribir correo</a>
             </div>
           </div>
 
@@ -1408,10 +1412,8 @@
       ],
 
       // Sección Videos (exactamente 3 espacios 9:16)
-      // Podés cargar cada slot de cualquiera de estas dos formas:
-      // 1) Archivo local .mp4: guardalo en fotos/ y poné src: "fotos/video-01.mp4" (y poster opcional)
-      // 2) Link de TikTok: pegá el link completo en tiktokUrl (ej: "https://www.tiktok.com/@usuario/video/1234567890123456789")
-      // Si cargás ambos, se reproduce el .mp4 local y abajo aparece el link discreto "Ver en TikTok ↗".
+      // Para portada garantizada en iPhone/Instagram, subí 3 imágenes verticales
+      // (ej: videos/video-01-poster.jpg) y poné la ruta en poster: "".
       videos: [
         { titulo: "Video 01", src: "videos/video-01.mp4.mp4", poster: "", tiktokUrl: "" },
         { titulo: "Video 02", src: "videos/video-02.mp4.mp4", poster: "", tiktokUrl: "" },
@@ -1551,11 +1553,12 @@
        SECCIÓN: DIGITALS
        ========================================================================== */
     const digitalsGrid = document.getElementById("digitals-grid");
-    const digitalsLoaded = [];
+    const digitalEntries = new Array(PORTFOLIO.digitals.length).fill(null);
     const digitalCards = [];
+    let digitalsLoadedCount = 0;
     let digitalsFailedCount = 0;
 
-    PORTFOLIO.digitals.forEach((item) => {
+    PORTFOLIO.digitals.forEach((item, idx) => {
       const card = document.createElement("figure");
       card.className = "digital-card";
 
@@ -1564,7 +1567,8 @@
 
       const img = document.createElement("img");
       img.alt = `Digital — ${item.titulo}`;
-      img.loading = "lazy";
+      img.loading = "eager";
+      img.decoding = "async";
 
       const caption = document.createElement("figcaption");
       caption.className = "digital-label";
@@ -1573,386 +1577,15 @@
       setSmartImage(img, item.src, {
         onLoad: (resolvedSrc) => {
           const entry = { src: resolvedSrc, caption: item.titulo };
-          digitalsLoaded.push(entry);
+          digitalEntries[idx] = entry;
+          digitalsLoadedCount += 1;
           frame.addEventListener("click", () => {
-            const idx = digitalsLoaded.indexOf(entry);
-            openLightbox(digitalsLoaded, idx >= 0 ? idx : 0);
+            const loadedList = digitalEntries.filter(Boolean);
+            const openIdx = loadedList.indexOf(entry);
+            openLightbox(loadedList, openIdx >= 0 ? openIdx : 0);
           });
         },
         onFail: () => {
           card.style.display = "none";
           digitalsFailedCount += 1;
-          // Si ninguna digital cargó todavía (ej. vista previa sin carpeta fotos/),
-          // mostrar placas sutiles para verificar la grilla editorial.
-          if (digitalsFailedCount === PORTFOLIO.digitals.length && digitalsLoaded.length === 0) {
-            digitalCards.forEach(({ cardEl, frameEl, labelText }) => {
-              cardEl.style.display = "";
-              frameEl.innerHTML = `<div class="media-placeholder-plate">${labelText}</div>`;
-              frameEl.style.cursor = "default";
-            });
-          }
-        }
-      });
-
-      frame.appendChild(img);
-      card.appendChild(frame);
-      card.appendChild(caption);
-      digitalsGrid.appendChild(card);
-      digitalCards.push({ cardEl: card, frameEl: frame, labelText: item.titulo });
-    });
-
-    /* ==========================================================================
-       SECCIÓN: PRODUCCIONES
-       ========================================================================== */
-    const filterBar = document.getElementById("filter-bar");
-    const groupsContainer = document.getElementById("producciones-groups");
-    let activeFilter = "todo";
-    const groupMeta = [];
-
-    const filterOptions = [
-      { id: "todo", nombre: "Todo" },
-      ...PORTFOLIO.producciones.map((c) => ({ id: c.id, nombre: c.nombre }))
-    ];
-
-    filterOptions.forEach((opt) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "filter-btn" + (opt.id === activeFilter ? " is-active" : "");
-      btn.textContent = opt.nombre;
-      btn.setAttribute("role", "tab");
-      btn.setAttribute("aria-selected", String(opt.id === activeFilter));
-      btn.dataset.filter = opt.id;
-
-      btn.addEventListener("click", () => {
-        activeFilter = opt.id;
-        filterBar.querySelectorAll(".filter-btn").forEach((b) => {
-          const isActive = b.dataset.filter === activeFilter;
-          b.classList.toggle("is-active", isActive);
-          b.setAttribute("aria-selected", String(isActive));
-        });
-        applyProduccionesFilter();
-      });
-
-      filterBar.appendChild(btn);
-    });
-
-    PORTFOLIO.producciones.forEach((cat) => {
-      const groupEl = document.createElement("div");
-      groupEl.className = "prod-group";
-      groupEl.dataset.category = cat.id;
-
-      const header = document.createElement("div");
-      header.className = "prod-group-header";
-
-      const title = document.createElement("h3");
-      title.className = "prod-group-title";
-      title.textContent = cat.nombre;
-
-      const countEl = document.createElement("span");
-      countEl.className = "prod-group-count";
-
-      header.appendChild(title);
-      header.appendChild(countEl);
-
-      const grid = document.createElement("div");
-      grid.className = "prod-grid";
-
-      const loadedItems = [];
-      let failedInCat = 0;
-
-      cat.fotos.forEach((src, idx) => {
-        const slot = document.createElement("div");
-        slot.className = "prod-item";
-
-        const img = document.createElement("img");
-        img.alt = `${cat.nombre} — Foto ${idx + 1}`;
-        img.loading = "lazy";
-
-        setSmartImage(img, src, {
-          onLoad: (resolvedSrc) => {
-            const entry = { src: resolvedSrc, caption: cat.nombre };
-            loadedItems.push(entry);
-            countEl.textContent = pad2(loadedItems.length);
-            slot.addEventListener("click", () => {
-              const allVisible = activeFilter === "todo"
-                ? groupMeta.flatMap((g) => g.loadedItems)
-                : loadedItems;
-              const startIdx = allVisible.indexOf(entry);
-              openLightbox(allVisible, startIdx >= 0 ? startIdx : 0);
-            });
-            applyProduccionesFilter();
-          },
-          onFail: () => {
-            slot.style.display = "none";
-            failedInCat += 1;
-            applyProduccionesFilter();
-          }
-        });
-
-        slot.appendChild(img);
-        grid.appendChild(slot);
-      });
-
-      groupEl.appendChild(header);
-      groupEl.appendChild(grid);
-      groupsContainer.appendChild(groupEl);
-
-      groupMeta.push({
-        id: cat.id,
-        nombre: cat.nombre,
-        el: groupEl,
-        grid,
-        countEl,
-        loadedItems,
-        totalSlots: cat.fotos.length,
-        getFailed: () => failedInCat,
-        previewInjected: false
-      });
-    });
-
-    function applyProduccionesFilter() {
-      const anyRealImageLoaded = groupMeta.some((g) => g.loadedItems.length > 0);
-      const allAttemptedAndFailed = !anyRealImageLoaded && groupMeta.every((g) => g.getFailed() === g.totalSlots);
-
-      groupMeta.forEach((g) => {
-        const matchesFilter = activeFilter === "todo" || g.id === activeFilter;
-
-        if (allAttemptedAndFailed && !g.previewInjected) {
-          // Vista previa limpia si todavía no existen archivos en fotos/
-          g.previewInjected = true;
-          g.grid.innerHTML = "";
-          for (let i = 1; i <= 3; i++) {
-            const plate = document.createElement("div");
-            plate.className = "prod-item";
-            plate.style.cursor = "default";
-            plate.innerHTML = `<div class="media-placeholder-plate">${g.nombre} · ${pad2(i)}</div>`;
-            g.grid.appendChild(plate);
-          }
-          g.countEl.textContent = "03";
-        }
-
-        const shouldShow = matchesFilter && (g.loadedItems.length > 0 || allAttemptedAndFailed);
-        g.el.classList.toggle("is-hidden", !shouldShow);
-      });
-    }
-
-    /* ==========================================================================
-       SECCIÓN: VIDEOS (Exactamente 3 slots verticales 9:16)
-       ========================================================================== */
-    const videosGrid = document.getElementById("videos-grid");
-    const videosList = PORTFOLIO.videos.slice(0, 3);
-
-    videosList.forEach((vid, idx) => {
-      const numLabel = pad2(idx + 1);
-      const titleText = (vid.titulo && vid.titulo.trim()) ? vid.titulo.trim() : `Video ${numLabel}`;
-      const localSrc = (vid.src && vid.src.trim()) ? vid.src.trim() : "";
-      const tikTokUrl = (vid.tiktokUrl && vid.tiktokUrl.trim()) ? vid.tiktokUrl.trim() : "";
-      const tikTokId = extractTikTokId(tikTokUrl);
-
-      const card = document.createElement("article");
-      card.className = "video-card";
-
-      const frame = document.createElement("div");
-      frame.className = "video-frame";
-
-      const renderPlaceholder = () => {
-        frame.classList.remove("has-media");
-        frame.innerHTML = `
-          <div class="video-placeholder">
-            <span class="video-placeholder-label">${numLabel} · Video</span>
-            <span class="video-placeholder-hint">fotos/video-${numLabel}.mp4 o link de TikTok</span>
-          </div>
-        `;
-      };
-
-      if (tikTokId) {
-        // Prioridad 1: Embed limpio de TikTok cuando hay ID (/video/...)
-        frame.classList.add("has-media");
-        const iframe = document.createElement("iframe");
-        iframe.src = `https://www.tiktok.com/embed/v2/${tikTokId}`;
-        iframe.title = `TikTok — ${titleText}`;
-        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
-        iframe.allowFullscreen = true;
-        iframe.loading = "lazy";
-        frame.appendChild(iframe);
-      } else if (localSrc) {
-        // Prioridad 2: Archivo local .mp4 con control sutil de play
-        const videoEl = document.createElement("video");
-        videoEl.src = localSrc;
-        if (vid.poster && vid.poster.trim()) {
-          videoEl.poster = vid.poster.trim();
-        }
-        videoEl.playsInline = true;
-        videoEl.preload = "metadata";
-        videoEl.muted = false;
-
-        const overlay = document.createElement("button");
-        overlay.type = "button";
-        overlay.className = "video-play-overlay";
-        overlay.setAttribute("aria-label", `Reproducir ${titleText}`);
-        overlay.innerHTML = `
-          <span class="video-play-btn" aria-hidden="true">
-            <svg width="14" height="16" viewBox="0 0 16 18" fill="none">
-              <path d="M1 1.8L14.5 9L1 16.2V1.8Z" fill="currentColor"/>
-            </svg>
-          </span>
-        `;
-
-        overlay.addEventListener("click", () => {
-          videoEl.controls = true;
-          overlay.classList.add("is-hidden");
-          videoEl.play().catch(() => {});
-        });
-
-        videoEl.addEventListener("loadedmetadata", () => {
-          frame.classList.add("has-media");
-        });
-
-        videoEl.addEventListener("ended", () => {
-          overlay.classList.remove("is-hidden");
-          videoEl.controls = false;
-        });
-
-        // Si el .mp4 aún no existe en la carpeta fotos/, mostrar el slot editorial sereno
-        videoEl.addEventListener("error", () => {
-          if (tikTokUrl) {
-            frame.innerHTML = `
-              <a href="${tikTokUrl}" target="_blank" rel="noopener noreferrer" class="video-shortlink-card">
-                <span class="play-ring" aria-hidden="true">
-                  <svg width="12" height="14" viewBox="0 0 16 18" fill="none">
-                    <path d="M1 1.8L14.5 9L1 16.2V1.8Z" fill="currentColor"/>
-                  </svg>
-                </span>
-                <span class="label">Ver en TikTok ↗</span>
-              </a>
-            `;
-          } else {
-            renderPlaceholder();
-          }
-        });
-
-        frame.appendChild(videoEl);
-        frame.appendChild(overlay);
-      } else if (tikTokUrl) {
-        // Link corto de TikTok sin ID numérico
-        const linkCard = document.createElement("a");
-        linkCard.href = tikTokUrl;
-        linkCard.target = "_blank";
-        linkCard.rel = "noopener noreferrer";
-        linkCard.className = "video-shortlink-card";
-        linkCard.innerHTML = `
-          <span class="play-ring" aria-hidden="true">
-            <svg width="12" height="14" viewBox="0 0 16 18" fill="none">
-              <path d="M1 1.8L14.5 9L1 16.2V1.8Z" fill="currentColor"/>
-            </svg>
-          </span>
-          <span class="label">Ver en TikTok ↗</span>
-        `;
-        frame.appendChild(linkCard);
-      } else {
-        renderPlaceholder();
-      }
-
-      card.appendChild(frame);
-
-      // Pie minimalista debajo de cada video
-      const meta = document.createElement("div");
-      meta.className = "video-meta";
-
-      const titleEl = document.createElement("span");
-      titleEl.className = "video-title";
-      titleEl.textContent = titleText;
-      meta.appendChild(titleEl);
-
-      if (tikTokUrl) {
-        const ext = document.createElement("a");
-        ext.href = tikTokUrl;
-        ext.target = "_blank";
-        ext.rel = "noopener noreferrer";
-        ext.className = "video-external-link";
-        ext.textContent = "Ver en TikTok ↗";
-        meta.appendChild(ext);
-      }
-
-      card.appendChild(meta);
-      videosGrid.appendChild(card);
-    });
-
-    /* ==========================================================================
-       SECCIÓN: CONTACTO Y REDES (Gmail, Instagram y TikTok)
-       ========================================================================== */
-    const emailLink = document.getElementById("contact-email-link");
-    const mailtoBtn = document.getElementById("mailto-btn");
-    const copyBtn   = document.getElementById("copy-email-btn");
-
-    emailLink.textContent = PORTFOLIO.gmail;
-    emailLink.href = `mailto:${PORTFOLIO.gmail}`;
-    mailtoBtn.href = `mailto:${PORTFOLIO.gmail}`;
-
-    copyBtn.addEventListener("click", () => {
-      const text = PORTFOLIO.gmail;
-      const showFeedback = () => {
-        const original = copyBtn.textContent;
-        copyBtn.textContent = "Gmail copiado ✓";
-        setTimeout(() => {
-          copyBtn.textContent = original;
-        }, 2200);
-      };
-
-      try {
-        const temp = document.createElement("textarea");
-        temp.value = text;
-        temp.setAttribute("readonly", "");
-        temp.style.position = "absolute";
-        temp.style.left = "-9999px";
-        document.body.appendChild(temp);
-        temp.select();
-        document.execCommand("copy");
-        document.body.removeChild(temp);
-        showFeedback();
-      } catch (err) {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(showFeedback).catch(() => {});
-        }
-      }
-    });
-
-    const socialsList = document.getElementById("socials-list");
-    const socials = [
-      { nombre: "Instagram", handle: PORTFOLIO.instagramLabel, url: PORTFOLIO.instagramUrl },
-      { nombre: "TikTok",    handle: PORTFOLIO.tiktokLabel,    url: PORTFOLIO.tiktokUrl }
-    ];
-
-    socials.forEach((s) => {
-      const row = document.createElement("a");
-      row.className = "social-row";
-      row.href = s.url;
-      row.target = "_blank";
-      row.rel = "noopener noreferrer";
-      row.innerHTML = `
-        <span class="social-name">${s.nombre}</span>
-        <span class="social-handle">${s.handle} ↗</span>
-      `;
-      socialsList.appendChild(row);
-    });
-
-    /* ==========================================================================
-       MENÚ MÓVIL
-       ========================================================================== */
-    const menuToggle = document.getElementById("menu-toggle");
-    const navMobile  = document.getElementById("nav-mobile");
-
-    menuToggle.addEventListener("click", () => {
-      const isOpen = navMobile.classList.toggle("is-open");
-      menuToggle.setAttribute("aria-expanded", String(isOpen));
-    });
-
-    navMobile.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        navMobile.classList.remove("is-open");
-        menuToggle.setAttribute("aria-expanded", "false");
-      });
-    });
-  </script>
-</body>
-</html>
+          if (digitalsFailedCount === PORTFOLIO.digitals.length && digitalsLoadedCount ===
